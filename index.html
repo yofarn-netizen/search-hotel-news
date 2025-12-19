@@ -1,3 +1,6 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#B5A48B">
 <meta name="mobile-web-app-capable" content="yes">
@@ -15,3 +18,200 @@
     });
   }
 </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自動偵測｜親子團購雷達</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F2F2F2;
+            --morandi-green: #97A97C;
+            --morandi-blue: #89A8B2;
+            --morandi-pink: #E5989B;
+            --morandi-sand: #B5A48B;
+            --text: #5A6366;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header { text-align: center; margin-bottom: 40px; }
+        h1 { font-size: 2rem; color: var(--morandi-sand); letter-spacing: 3px; margin-bottom: 10px; }
+        .status-bar { font-size: 0.85rem; color: #888; background: #e8e8e8; padding: 5px 15px; border-radius: 20px; }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 30px;
+            padding: 40px 20px;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            text-align: center;
+            overflow: hidden;
+            border-bottom: 8px solid #ddd;
+        }
+
+        .card:hover { transform: translateY(-10px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+
+        /* 標籤樣式 */
+        .badge {
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            transform: rotate(45deg);
+            padding: 5px 40px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: white;
+            display: none;
+        }
+
+        .badge.is-new { background-color: var(--morandi-pink); display: block; animation: blink 2s infinite; }
+        .badge.is-recent { background-color: var(--morandi-blue); display: block; }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+
+        .icon { font-size: 3.5rem; margin-bottom: 15px; }
+        h2 { font-size: 1.4rem; margin: 10px 0; }
+        .last-update { font-size: 0.8rem; color: #BBB; margin-bottom: 20px; }
+        
+        .btn {
+            text-decoration: none;
+            color: white;
+            background-color: var(--morandi-sand);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .btn:hover { filter: brightness(1.1); }
+
+        /* 各別色條 */
+        .card[data-id="rebecca"] { border-color: var(--morandi-green); }
+        .card[data-id="fupo"] { border-color: var(--morandi-blue); }
+        .card[data-id="kouma"] { border-color: var(--morandi-pink); }
+        .card[data-id="numa"] { border-color: #D4A373; }
+        .card[data-id="bobowin"] { border-color: #A3B18A; }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🧸 親子團購・即時雷達</h1>
+    <div class="status-bar" id="statusText">正在檢查部落格更新狀態...</div>
+</header>
+
+<div class="container" id="cardContainer">
+    <div class="card" data-id="rebecca" data-rss="https://rebeccafamily.com/feed/">
+        <div class="badge" id="badge-rebecca">NEW</div>
+        <div class="icon">🦢</div>
+        <h2>瑞貝卡一家</h2>
+        <div class="last-update" id="time-rebecca">偵測中...</div>
+        <a href="https://rebeccafamily.com/" target="_blank" class="btn">進入部落格</a>
+    </div>
+
+    <div class="card" data-id="fupo" data-rss="https://fupo.tw/feed/">
+        <div class="badge" id="badge-fupo">NEW</div>
+        <div class="icon">🍭</div>
+        <h2>小腹婆大世界</h2>
+        <div class="last-update" id="time-fupo">偵測中...</div>
+        <a href="https://fupo.tw/" target="_blank" class="btn">進入部落格</a>
+    </div>
+
+    <div class="card" data-id="kouma" data-rss="https://joecy2862.pixnet.net/blog/rss/post">
+        <div class="badge" id="badge-kouma">NEW</div>
+        <div class="icon">⛺</div>
+        <h2>摳媽與摳比</h2>
+        <div class="last-update" id="time-kouma">偵測中...</div>
+        <a href="https://joecy2862.pixnet.net/blog" target="_blank" class="btn">進入部落格</a>
+    </div>
+
+    <div class="card" data-id="numa" data-rss="https://luna777.pixnet.net/blog/rss/post">
+        <div class="badge" id="badge-numa">NEW</div>
+        <div class="icon">🍼</div>
+        <h2>奴爸奴媽</h2>
+        <div class="last-update" id="time-numa">偵測中...</div>
+        <a href="https://luna777.pixnet.net/blog" target="_blank" class="btn">進入部落格</a>
+    </div>
+
+    <div class="card" data-id="bobowin" data-rss="https://bobowin.blog/feed/">
+        <div class="badge" id="badge-bobowin">NEW</div>
+        <div class="icon">🦖</div>
+        <h2>寶寶溫旅行生活</h2>
+        <div class="last-update" id="time-bobowin">偵測中...</div>
+        <a href="https://bobowin.blog/" target="_blank" class="btn">進入部落格</a>
+    </div>
+</div>
+
+<script>
+    // 使用 rss2json 公開服務來避開 CORS 限制
+    const API_KEY = 'none'; // 免費版不需要 Key
+
+    async function checkUpdates() {
+        const cards = document.querySelectorAll('.card');
+        const today = new Date();
+        let finishedCount = 0;
+
+        cards.forEach(async (card) => {
+            const id = card.getAttribute('data-id');
+            const rssUrl = card.getAttribute('data-rss');
+            const badge = document.getElementById(`badge-${id}`);
+            const timeText = document.getElementById(`time-${id}`);
+
+            try {
+                // 呼叫轉換 API
+                const response = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`);
+                const data = await response.json();
+
+                if (data.status === 'ok') {
+                    const lastPostDate = new Date(data.items[0].pubDate);
+                    const diffTime = Math.abs(today - lastPostDate);
+                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+                    timeText.innerText = `最後更新: ${lastPostDate.toLocaleDateString()}`;
+
+                    if (diffDays <= 3) {
+                        badge.innerText = "NEW";
+                        badge.className = "badge is-new";
+                    } else if (diffDays <= 7) {
+                        badge.innerText = "近期更新";
+                        badge.className = "badge is-recent";
+                    } else {
+                        badge.className = "badge";
+                    }
+                }
+            } catch (error) {
+                timeText.innerText = "無法取得更新狀態";
+                console.error(`Error fetching ${id}:`, error);
+            }
+
+            finishedCount++;
+            if(finishedCount === cards.length) {
+                document.getElementById('statusText').innerText = `更新檢查完畢 (檢查時間: ${today.toLocaleTimeString()})`;
+            }
+        });
+    }
+
+    // 啟動檢查
+    checkUpdates();
+</script>
+
+</body>
+</html>
